@@ -1,0 +1,85 @@
+﻿<Window x:Class="WpfApplication1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OrdenarCadenas" Height="580" Width="740"
+        Background="#121212" FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#1DB954"/>
+            <Setter Property="Foreground" Value="#121212"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="18,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="18" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Margin="0,0,0,12">
+            <TextBlock Text="RECUPERACIÓN DE BASE DE DATOS" Foreground="#1DB954" FontSize="11" FontWeight="Bold"/>
+            <TextBlock Text="Separador y Filtro de Estudiantes" Foreground="#FFFFFF" FontSize="22" FontWeight="Bold"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Grid.ColumnSpan="3" Background="#181818" BorderBrush="#282828" BorderThickness="1" CornerRadius="12" Padding="12">
+            <TextBox x:Name="txtCadena"
+                     Text="Liliana Angelina Leticia Amanda Patricia Roxana Luana Laura Kiara Kimberly Synthia Cintia Cecilia Ana Lina Thalia Teresa Pierina"
+                     Background="Transparent" Foreground="#FFFFFF" CaretBrush="#1DB954" BorderThickness="0" FontSize="14" TextWrapping="Wrap"/>
+        </Border>
+
+        <Button x:Name="btnListar" Grid.Row="2" Grid.Column="0" Content="&lt;&lt;Listar&gt;&gt;" Click="btnListar_Click" HorizontalAlignment="Center" Margin="0,12"/>
+
+        <Border Grid.Row="3" Grid.Column="0" Background="#181818" BorderBrush="#282828" BorderThickness="1" CornerRadius="12" Padding="8">
+            <ListBox x:Name="lstTodos" Background="Transparent" Foreground="#FFFFFF" BorderThickness="0" FontSize="14"/>
+        </Border>
+
+        <Border Grid.Row="3" Grid.Column="1" Background="#181818" BorderBrush="#282828" BorderThickness="1" CornerRadius="12" Padding="16" Margin="14,0" VerticalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="Letra" Foreground="#B3B3B3" FontSize="12" FontWeight="Bold" TextAlignment="Center" Margin="0,0,0,6"/>
+                <Border Background="#242424" CornerRadius="8" Padding="8,6" Width="76" HorizontalAlignment="Center">
+                    <TextBox x:Name="txtLetra" Background="Transparent" Foreground="#1DB954" CaretBrush="#1DB954" BorderThickness="0" FontSize="18" FontWeight="Bold" TextAlignment="Center" MaxLength="1"/>
+                </Border>
+                <Button x:Name="btnPasar" Content="&lt;&lt;Pasar&gt;&gt;" Click="btnPasar_Click" Margin="0,14,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="3" Grid.Column="2" Background="#181818" BorderBrush="#282828" BorderThickness="1" CornerRadius="12" Padding="8">
+            <ListBox x:Name="lstFiltrados" Background="Transparent" Foreground="#1DB954" BorderThickness="0" FontSize="14" FontWeight="SemiBold"/>
+        </Border>
+
+        <StackPanel Grid.Row="4" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <TextBlock Text="Total listados: " Foreground="#B3B3B3" FontSize="13" VerticalAlignment="Center"/>
+            <Border Background="#242424" CornerRadius="8" Padding="14,4">
+                <TextBlock x:Name="lblTotalTodos" Text="0" Foreground="#FFFFFF" FontSize="14" FontWeight="Bold"/>
+            </Border>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,0">
+            <TextBlock Text="Coincidencias: " Foreground="#B3B3B3" FontSize="13" VerticalAlignment="Center"/>
+            <Border Background="#242424" CornerRadius="8" Padding="14,4">
+                <TextBlock x:Name="lblTotalFiltrados" Text="0" Foreground="#1DB954" FontSize="14" FontWeight="Bold"/>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>
